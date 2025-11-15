@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File to QR+Link</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>File to QR+Link</h1>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                <span id="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <h2>Drag & Drop Files Here</h2>
+                        <p>or click to browse</p>
+                        <input type="file" id="file-input" multiple hidden>
+                        <div class="file-info" id="file-info"></div>
+                    </div>
+                </div>
+
+                <div class="options-panel">
+                    <div class="option-group">
+                        <label>
+                            <input type="checkbox" id="encrypt-checkbox">
+                            <span>Encrypt file</span>
+                        </label>
+                    </div>
+
+                    <div class="option-group password-group" id="password-group" style="display: none;">
+                        <label for="password-input">Password:</label>
+                        <input type="password" id="password-input" placeholder="Enter password (optional)">
+                        <small>Leave empty for auto-generated key</small>
+                    </div>
+
+                    <div class="option-group">
+                        <label for="expiry-select">Auto-expiry:</label>
+                        <select id="expiry-select">
+                            <option value="1">1 hour</option>
+                            <option value="24" selected>24 hours</option>
+                            <option value="168">7 days</option>
+                            <option value="720">30 days</option>
+                            <option value="0">Never</option>
+                        </select>
+                    </div>
+
+                    <div class="size-limit-info">
+                        <span>Max file size: <strong>100 MB</strong></span>
+                    </div>
+                </div>
+
+                <button id="upload-btn" class="upload-btn" disabled>Upload Files</button>
+            </div>
+
+            <div class="result-section" id="result-section" style="display: none;">
+                <h2>Your Link is Ready!</h2>
+                
+                <div class="link-display">
+                    <input type="text" id="link-input" readonly>
+                    <button id="copy-btn" class="copy-btn">Copy</button>
+                </div>
+
+                <div class="qr-display">
+                    <h3>QR Code</h3>
+                    <div id="qr-container" class="qr-container-large"></div>
+                </div>
+
+                <div class="link-info">
+                    <div class="info-item">
+                        <span class="info-label">Status:</span>
+                        <span id="link-status" class="info-value">Active</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Expires:</span>
+                        <span id="link-expiry" class="info-value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Files:</span>
+                        <span id="link-files" class="info-value">-</span>
+                    </div>
+                </div>
+
+                <button id="new-upload-btn" class="new-upload-btn">Upload Another File</button>
+            </div>
+
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Uploading...</p>
+            </div>
+
+            <div class="error-message" id="error-message" style="display: none;"></div>
+        </main>
+
+        <footer>
+            <p>API Documentation: <code>/api/upload</code>, <code>/api/link/&lt;code&gt;</code>, <code>/api/qr/&lt;code&gt;</code></p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
+
